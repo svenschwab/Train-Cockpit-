@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Trainings-Cockpit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cockpit">
+<meta name="theme-color" content="#161E1C">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root{
+    --ink:#161E1C; --steel:#5B6A67; --steel-lt:#8B9794;
+    --panel:#FFFFFF; --bg:#F2F4F1; --line:#DEE3DF;
+    --accent:#E8542A; --accent-dk:#C43F1B; --good:#2F9E68;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:none;}
+  body{padding-bottom:env(safe-area-inset-bottom);}
+  .display{font-family:'Big Shoulders Display',sans-serif; font-weight:800;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  input,select{font-family:'Inter',sans-serif; font-size:14px; padding:8px 10px;
+    border-radius:8px; border:1px solid var(--line); background:#FBFCFB; color:var(--ink);
+    outline:none; width:100%;}
+  label{display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--steel);}
+
+  header.hero{background:var(--ink); padding:calc(env(safe-area-inset-top) + 18px) 20px 56px;}
+  .hero-inner{max-width:720px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+  .brand-badge{width:30px; height:30px; border-radius:8px; background:var(--accent);
+    display:flex; align-items:center; justify-content:center;}
+  .eyebrow{font-size:11px; letter-spacing:2px; color:var(--steel-lt); text-transform:uppercase;}
+  h1.title{font-size:34px; color:#fff; line-height:1; margin:2px 0 4px;}
+  .subtitle{font-size:12.5px; color:var(--steel-lt); margin:0;}
+
+  nav.tabs{display:flex; gap:4px; margin-top:20px; flex-wrap:wrap;}
+  nav.tabs button{display:flex; align-items:center; gap:5px; padding:9px 13px;
+    border-radius:10px 10px 0 0; border:none; background:transparent; color:var(--steel-lt);
+    font-size:13.5px; font-weight:600;}
+  nav.tabs button.active{background:var(--bg); color:var(--ink);}
+
+  main{max-width:720px; margin:-34px auto 0; padding:0 16px 40px;}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px;}
+  .panel h2{font-size:21px; margin:0 0 4px;}
+  .hint{font-size:12px; color:var(--steel); margin:0 0 14px;}
+  .empty{text-align:center; padding:26px 10px; color:var(--steel-lt); font-size:13px;}
+
+  .grid-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px;}
+  @media(min-width:480px){.grid-stats{grid-template-columns:repeat(4,1fr);}}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px;}
+  .stat .lbl{font-size:10.5px; color:var(--steel); text-transform:uppercase; letter-spacing:.4px;}
+  .stat .val{font-size:24px; margin-top:2px;}
+
+  .pill{display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px; font-size:11px; font-weight:600;}
+  .pill.steel{background:#EEF1EF; color:var(--steel);}
+  .pill.good{background:#E5F4EC; color:var(--good);}
+
+  .btn-primary{display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#fff;
+    border:none; padding:10px 16px; border-radius:10px; font-size:14px; font-weight:700;}
+  .btn-primary:active{background:var(--accent-dk);}
+  .btn-ghost{display:inline-flex; align-items:center; gap:6px; background:transparent; color:var(--steel);
+    border:1px solid var(--line); padding:8px 12px; border-radius:10px; font-size:13px; font-weight:600;}
+
+  .row-item{display:flex; align-items:center; justify-content:space-between; padding:10px 12px;
+    border-radius:10px; background:#FBFCFB; border:1px solid var(--line); margin-bottom:6px;}
+  .row-item .name{font-size:13.5px; font-weight:600;}
+  .row-item .sub{font-size:11px; color:var(--steel);}
+  .row-value{font-size:14px; font-weight:700; color:var(--accent);}
+
+  .form-box{background:#FBFCFB; border:1px dashed var(--line); border-radius:12px; padding:14px; margin-bottom:16px;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .form-grid.cols3{grid-template-columns:1fr 1fr 1fr;}
+  .icon-btn{background:none; border:none; padding:4px;}
+
+  .gauge-wrap{display:flex; flex-wrap:wrap; gap:22px; justify-content:space-around;}
+  .gauge-label{text-align:center; margin-top:-4px;}
+  .gauge-label .name{font-size:12px; font-weight:600;}
+  .gauge-label .sub{font-size:11px; color:var(--steel);}
+
+  select.sel-wide{max-width:280px;}
+  .divide > div + div{border-top:1px solid var(--line);}
+  .list-scroll{max-height:360px; overflow-y:auto;}
+
+  svg.chart{width:100%; height:220px; display:block;}
+  .chart-tooltip{font-size:11px;}
+
+  .install-note{max-width:720px; margin:14px auto 0; padding:0 16px;}
+  .install-note .panel{background:#FBF6EF; border-color:#E9DFC7;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+      </div>
+      <span class="eyebrow">21-15-9 Programm</span>
+    </div>
+    <h1 class="title display">TRAININGS-COCKPIT</h1>
+    <p class="subtitle">Übungen verwalten, Einheiten loggen, Fortschritt messen.</p>
+
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<script>
+/* ---------------- STATE & STORAGE ---------------- */
+const STORE_KEY = "trainingscockpit-standalone-v1";
+
+function seedExercises(){
+  return [
+    {id:"bankdruecken", name:"Bankdrücken (Langhantel)", muskel:"Brust / Trizeps / Schulter", category:"kraft", metric:"weight"},
+    {id:"kniebeugen", name:"Kniebeugen (Langhantel)", muskel:"Quadrizeps / Gesäß", category:"kraft", metric:"weight"},
+    {id:"kreuzheben", name:"Kreuzheben (Langhantel)", muskel:"Rücken / Gesäß", category:"kraft", metric:"weight"},
+    {id:"klimmzuege", name:"Klimmzüge", muskel:"Rücken / Bizeps", category:"kraft", metric:"weight"},
+    {id:"latzug", name:"Latzug", muskel:"Rücken / Bizeps", category:"ergaenzung", metric:"weight"},
+    {id:"schulterdruecken", name:"Schulterdrücken (Kurzhantel)", muskel:"Schulter / Trizeps", category:"ergaenzung", metric:"weight"},
+    {id:"trizepsdruecken", name:"Trizepsdrücken (Kabel)", muskel:"Trizeps", category:"ergaenzung", metric:"weight"},
+    {id:"seitheben", name:"Seitheben (Kurzhantel)", muskel:"Seitliche Schulter", category:"ergaenzung", metric:"weight"},
+    {id:"rudern", name:"Rudern (Kurzhantel, einarmig)", muskel:"Oberer Rücken / Bizeps", category:"ergaenzung", metric:"weight"},
+    {id:"bizepscurls", name:"Bizepscurls (Langhantel)", muskel:"Bizeps", category:"ergaenzung", metric:"weight"},
+    {id:"facepulls", name:"Face Pulls", muskel:"Hintere Schulter", category:"ergaenzung", metric:"weight"},
+    {id:"beinpresse", name:"Beinpresse", muskel:"Quadrizeps / Gesäß", category:"ergaenzung", metric:"weight"},
+    {id:"beinbeuger", name:"Beinbeuger (liegend)", muskel:"Beinbizeps", category:"ergaenzung", metric:"weight"},
+    {id:"wadenheben", name:"Wadenheben", muskel:"Waden", category:"ergaenzung", metric:"weight"},
+    {id:"rueckenstrecker", name:"Rückenstrecker", muskel:"Unterer Rücken", category:"ergaenzung", metric:"weight"},
+    {id:"plank", name:"Plank", muskel:"Core", category:"ergaenzung", metric:"time"},
+    {id:"kabelrudern", name:"Kabelrudern (eng)", muskel:"Mittlerer Rücken", category:"ergaenzung", metric:"weight"},
+    {id:"liegestuetze", name:"Liegestütze / KH-Schulterdrücken / Dips", muskel:"Brust / Trizeps", category:"finisher", metric:"time"},
+    {id:"rudern-finisher", name:"Rudern KH / Klimmzüge / Curls KH", muskel:"Rücken / Bizeps", category:"finisher", metric:"time"},
+    {id:"kb-swings", name:"Kettlebell Swings / Ausfallschritte / Wall Balls", muskel:"Ganzkörper / Beine", category:"finisher", metric:"time"},
+    {id:"burpees", name:"Burpees / Sit-ups / Step-ups", muskel:"Ganzkörper", category:"finisher", metric:"time"},
+  ];
+}
+
+const CATEGORIES = [
+  {id:"kraft", label:"Hauptübung (Kraft)"},
+  {id:"ergaenzung", label:"Ergänzung"},
+  {id:"finisher", label:"21-15-9 Finisher"},
+];
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {exercises: seedExercises(), logs: []};
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+let state = loadState();
+let tab = "dashboard";
+
+/* ---------------- HELPERS ---------------- */
+const uid = () => Math.random().toString(36).slice(2,10);
+const todayISO = () => new Date().toISOString().slice(0,10);
+function fmtDate(iso){
+  const d = new Date(iso+"T00:00:00");
+  return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"});
+}
+function fmtSecs(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function exById(id){ return state.exercises.find(e=>e.id===id); }
+function esc(s){ return (s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------------- ICONS (inline svg) ---------------- */
+const ICONS = {
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  dumbbell:'<path d="M6.5 6.5 17.5 17.5"/><path d="M2 8l3-3 3 3-3 3z"/><path d="M22 16l-3 3-3-3 3-3z"/><path d="M9 5l1.5-1.5 3 3L12 8"/><path d="M15 19l-1.5 1.5-3-3L12 16"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/>',
+  trend:'<polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  chevron:'<polyline points="9 18 15 12 9 6"/>',
+};
+function icon(name, size=15, color="currentColor", strokeW=2.2){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+}
+
+/* ---------------- GAUGE (signature element) ---------------- */
+function gaugeSVG(pct, size=126){
+  const clamped = Math.max(0, Math.min(100, pct));
+  const startAngle = -215, sweep = 250;
+  const angle = startAngle + sweep*clamped/100;
+  const r = size/2 - 14, cx = size/2, cy = size/2;
+  const polar = (deg, radius) => {
+    const rad = deg*Math.PI/180;
+    return [cx + radius*Math.cos(rad), cy + radius*Math.sin(rad)];
+  };
+  const arcPath = (a0, a1, radius) => {
+    const [x0,y0] = polar(a0, radius), [x1,y1] = polar(a1, radius);
+    const large = (a1-a0) > 180 ? 1 : 0;
+    return `M ${x0} ${y0} A ${radius} ${radius} 0 ${large} 1 ${x1} ${y1}`;
+  };
+  let ticks = "";
+  for(let i=0;i<=10;i++){
+    const t = startAngle + sweep*i/10;
+    const [x1,y1] = polar(t, r+10), [x2,y2] = polar(t, r+16);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8B9794" stroke-width="2"/>`;
+  }
+  const [nx, ny] = polar(angle, r-10);
+  const color = clamped>=100 ? "#E8542A" : clamped>=60 ? "#161E1C" : "#5B6A67";
+  return `<svg width="${size}" height="${size}">
+    <path d="${arcPath(startAngle, startAngle+sweep, r)}" fill="none" stroke="#DEE3DF" stroke-width="10" stroke-linecap="round"/>
+    <path d="${arcPath(startAngle, angle, r)}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
+    ${ticks}
+    <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#161E1C" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#161E1C"/>
+    <text x="${cx}" y="${cy + r*0.55}" text-anchor="middle" font-family="JetBrains Mono" font-size="${size*0.16}" font-weight="700" fill="#161E1C">${Math.round(clamped)}%</text>
+  </svg>`;
+}
+
+/* ---------------- SIMPLE LINE CHART ---------------- */
+function lineChartSVG(points, fmt){
+  if(points.length===0) return "";
+  const W = 640, H = 220, padL = 44, padR = 14, padT = 16, padB = 28;
+  const vals = points.map(p=>p.value);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if(min===max){ min -= 1; max += 1; }
+  const xw = (W-padL-padR) / Math.max(points.length-1,1);
+  const yScale = v => H-padB - ( (v-min)/(max-min) ) * (H-padT-padB);
+  const xScale = i => padL + i*xw;
+
+  let path = "";
+  points.forEach((p,i)=>{
+    const x = xScale(i), y = yScale(p.value);
+    path += (i===0?"M":"L") + x + " " + y + " ";
+  });
+
+  let grid = "";
+  for(let i=0;i<=3;i++){
+    const y = padT + i*(H-padT-padB)/3;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#DEE3DF" stroke-width="1"/>`;
+  }
+
+  let dots = "", labels = "";
+  points.forEach((p,i)=>{
+    const x = xScale(i), y = yScale(p.value);
+    dots += `<circle cx="${x}" cy="${y}" r="4" fill="#E8542A"/>`;
+    if(points.length<=8 || i%Math.ceil(points.length/8)===0 || i===points.length-1){
+      labels += `<text x="${x}" y="${H-8}" text-anchor="middle" font-family="Inter" font-size="10" fill="#5B6A67">${p.label}</text>`;
+    }
+  });
+
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+    ${grid}
+    <path d="${path}" fill="none" stroke="#E8542A" stroke-width="2.5"/>
+    ${dots}
+    ${labels}
+  </svg>`;
+}
+
+/* ---------------- ACTIONS ---------------- */
+function addExercise(ex){
+  state.exercises.push({...ex, id: uid()});
+  saveState(); render();
+}
+function deleteExercise(id){
+  state.exercises = state.exercises.filter(e=>e.id!==id);
+  state.logs = state.logs.filter(l=>l.exerciseId!==id);
+  saveState(); render();
+}
+function addLog(entry){
+  state.logs.push({...entry, id: uid()});
+  saveState(); render();
+}
+function deleteLog(id){
+  state.logs = state.logs.filter(l=>l.id!==id);
+  saveState(); render();
+}
+function setTab(t){ tab = t; uiFlags.showExerciseForm=false; render(); }
+
+let uiFlags = { showExerciseForm:false, verlaufExerciseId:null, verlaufFilter:"alle", fortschrittId:null };
+
+/* ---------------- RENDER: TABS ---------------- */
+function renderTabs(){
+  const tabs = [
+    {id:"dashboard", label:"Dashboard", icon:"activity"},
+    {id:"uebungen", label:"Übungen", icon:"dumbbell"},
+    {id:"verlauf", label:"Verlauf & Eintrag", icon:"list"},
+    {id:"fortschritt", label:"Fortschritt", icon:"trend"},
+  ];
+  document.getElementById("tabs").innerHTML = tabs.map(t=>`
+    <button class="${tab===t.id?'active':''}" onclick="setTab('${t.id}')">
+      ${icon(t.icon,15, tab===t.id ? '#161E1C':'#8B9794')} ${t.label}
+    </button>`).join("");
+}
+
+/* ---------------- RENDER: DASHBOARD ---------------- */
+function renderDashboard(){
+  const now = new Date();
+  const weekAgo = new Date(now.getTime() - 7*24*3600*1000);
+  const logsThisWeek = state.logs.filter(l => new Date(l.date) >= weekAgo);
+  const mainLifts = state.exercises.filter(e=>e.category==="kraft" && e.metric==="weight").slice(0,4);
+
+  const gauges = mainLifts.map(ex=>{
+    const entries = state.logs.filter(l=>l.exerciseId===ex.id).sort((a,b)=>a.date.localeCompare(b.date));
+    if(entries.length===0) return {ex, pct:0, sub:"Keine Daten"};
+    const first = entries[0].weight;
+    const best = Math.max(...entries.map(e=>e.weight));
+    const pct = first>0 ? ((best-first)/first)*100 + 40 : 40;
+    return {ex, pct, sub: best+" kg PR"};
+  });
+
+  const recent = [...state.logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  const lastDate = state.logs.length ? fmtDate([...state.logs].sort((a,b)=>b.date.localeCompare(a.date))[0].date) : "—";
+
+  let html = `
+  <div class="grid-stats">
+    <div class="stat"><div class="lbl">Übungen im Pool</div><div class="val display">${state.exercises.length}</div></div>
+    <div class="stat"><div class="lbl">Einträge gesamt</div><div class="val display">${state.logs.length}</div></div>
+    <div class="stat"><div class="lbl">Diese Woche</div><div class="val display">${logsThisWeek.length}</div></div>
+    <div class="stat"><div class="lbl">Letzter Eintrag</div><div class="val display" style="font-size:20px">${lastDate}</div></div>
+  </div>
+
+  <div class="panel">
+    <h2 class="display">HAUPTHEBER — BESTWERTE</h2>
+    <p class="hint">Fortschritt seit dem ersten geloggten Satz je Übung.</p>
+    ${gauges.length===0 ? `<div class="empty">Noch keine Hauptübungen mit Gewicht angelegt.</div>` : `
+    <div class="gauge-wrap">
+      ${gauges.map(g=>`
+        <div>
+          ${gaugeSVG(g.pct)}
+          <div class="gauge-label">
+            <div class="name">${esc(g.ex.name.split(" (")[0])}</div>
+            <div class="sub mono">${esc(g.sub)}</div>
+          </div>
+        </div>`).join("")}
+    </div>`}
+  </div>
+
+  <div class="panel">
+    <h2 class="display">LETZTE EINTRÄGE</h2>
+    ${recent.length===0 ? `<div class="empty">Noch nichts geloggt. Wechsle zu „Verlauf &amp; Eintrag“, um deinen ersten Satz einzutragen.</div>` : `
+    <div class="divide">
+      ${recent.map(l=>{
+        const ex = exById(l.exerciseId);
+        if(!ex) return "";
+        return `<div style="padding:10px 0; display:flex; justify-content:space-between; align-items:center;">
+          <div><div class="name" style="font-size:14px;font-weight:600">${esc(ex.name)}</div><div class="sub mono">${fmtDate(l.date)}</div></div>
+          <div class="row-value mono">${ex.metric==="time" ? fmtSecs(l.time) : l.weight+" kg"}</div>
+        </div>`;
+      }).join("")}
+    </div>`}
+  </div>`;
+  return html;
+}
+
+/* ---------------- RENDER: ÜBUNGEN ---------------- */
+function renderUebungen(){
+  const countFor = id => state.logs.filter(l=>l.exerciseId===id).length;
+  let formHtml = "";
+  if(uiFlags.showExerciseForm){
+    formHtml = `
+    <form class="form-box" onsubmit="return submitNewExercise(event)">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; font-weight:700;">Neue Übung anlegen</span>
+        <button type="button" class="icon-btn" onclick="uiFlags.showExerciseForm=false; render();">${icon('x',16,'#5B6A67')}</button>
+      </div>
+      <div class="form-grid">
+        <label>Name der Übung <input id="ex-name" required placeholder="z. B. Frontkniebeuge"></label>
+        <label>Zielmuskulatur <input id="ex-muskel" placeholder="z. B. Quadrizeps"></label>
+        <label>Kategorie
+          <select id="ex-category">${CATEGORIES.map(c=>`<option value="${c.id}">${c.label}</option>`).join("")}</select>
+        </label>
+        <label>Gemessen in
+          <select id="ex-metric"><option value="weight">Gewicht (kg)</option><option value="time">Zeit (Finisher)</option></select>
+        </label>
+      </div>
+      <button type="submit" class="btn-primary">${icon('check',15,'#fff')} Übung speichern</button>
+    </form>`;
+  }
+
+  let groups = "";
+  CATEGORIES.forEach(cat=>{
+    const list = state.exercises.filter(e=>e.category===cat.id);
+    if(list.length===0) return;
+    groups += `<div style="margin-bottom:16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">${cat.label}</div>
+      ${list.map(ex=>`
+        <div class="row-item">
+          <div><div class="name">${esc(ex.name)}</div><div class="sub">${esc(ex.muskel)}</div></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="pill ${countFor(ex.id)>0?'good':'steel'}">${countFor(ex.id)} Einträge</span>
+            <button class="icon-btn" onclick="deleteExercise('${ex.id}')">${icon('trash',16,'#8B9794')}</button>
+          </div>
+        </div>`).join("")}
+    </div>`;
+  });
+
+  return `
+  <div class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 class="display" style="margin:0;">ÜBUNGSPOOL</h2>
+      ${!uiFlags.showExerciseForm ? `<button class="btn-primary" onclick="uiFlags.showExerciseForm=true; render();">${icon('plus',15,'#fff')} Neue Übung</button>` : ""}
+    </div>
+    ${formHtml}
+    ${groups}
+  </div>`;
+}
+
+function submitNewExercise(e){
+  e.preventDefault();
+  const name = document.getElementById("ex-name").value.trim();
+  if(!name) return false;
+  addExercise({
+    name,
+    muskel: document.getElementById("ex-muskel").value.trim() || "—",
+    category: document.getElementById("ex-category").value,
+    metric: document.getElementById("ex-metric").value,
+  });
+  return false;
+}
+
+/* ---------------- RENDER: VERLAUF ---------------- */
+function renderVerlauf(){
+  if(!uiFlags.verlaufExerciseId && state.exercises.length) uiFlags.verlaufExerciseId = state.exercises[0].id;
+  const currentEx = exById(uiFlags.verlaufExerciseId);
+
+  const sortedLogs = [...state.logs].sort((a,b)=>b.date.localeCompare(a.date));
+  const filtered = uiFlags.verlaufFilter==="alle" ? sortedLogs : sortedLogs.filter(l=>l.exerciseId===uiFlags.verlaufFilter);
+
+  const metricFields = currentEx && currentEx.metric==="weight" ? `
+    <div class="form-grid cols3">
+      <label>Gewicht (kg) <input id="log-weight" type="number" step="0.5" required></label>
+      <label>Sätze <input id="log-sets" type="number"></label>
+      <label>Wdh. <input id="log-reps" type="number"></label>
+    </div>` : `
+    <div class="form-grid">
+      <label>Minuten <input id="log-min" type="number"></label>
+      <label>Sekunden <input id="log-sec" type="number"></label>
+    </div>`;
+
+  return `
+  <div class="panel">
+    <h2 class="display">NEUEN EINTRAG LOGGEN</h2>
+    ${state.exercises.length===0 ? `<div class="empty">Lege zuerst eine Übung im Tab „Übungen“ an.</div>` : `
+    <form onsubmit="return submitNewLog(event)">
+      <div class="form-grid">
+        <label>Übung
+          <select id="log-exercise" onchange="uiFlags.verlaufExerciseId=this.value; render();">
+            ${state.exercises.map(e=>`<option value="${e.id}" ${e.id===uiFlags.verlaufExerciseId?'selected':''}>${esc(e.name)}</option>`).join("")}
+          </select>
+        </label>
+        <label>Datum <input id="log-date" type="date" value="${todayISO()}"></label>
+      </div>
+      ${metricFields}
+      <label style="margin-bottom:12px;">Notizen (optional) <input id="log-notes" placeholder="z. B. sauber, letzte Wdh. schwer"></label>
+      <button type="submit" class="btn-primary">${icon('plus',15,'#fff')} Eintrag speichern</button>
+    </form>`}
+  </div>
+
+  <div class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <h2 class="display" style="margin:0;">VERLAUF</h2>
+      <select class="sel-wide" onchange="uiFlags.verlaufFilter=this.value; render();">
+        <option value="alle" ${uiFlags.verlaufFilter==='alle'?'selected':''}>Alle Übungen</option>
+        ${state.exercises.map(e=>`<option value="${e.id}" ${uiFlags.verlaufFilter===e.id?'selected':''}>${esc(e.name)}</option>`).join("")}
+      </select>
+    </div>
+    ${filtered.length===0 ? `<div class="empty">Keine Einträge für diese Auswahl.</div>` : `
+    <div class="list-scroll">
+      ${filtered.map(l=>{
+        const ex = exById(l.exerciseId);
+        if(!ex) return "";
+        const detail = ex.metric==="weight" && l.sets ? ` · ${l.sets}×${l.reps||"?"}` : "";
+        const notes = l.notes ? ` · ${esc(l.notes)}` : "";
+        return `<div class="row-item">
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${icon('chevron',14,'#8B9794')}
+            <div><div class="name">${esc(ex.name)}</div><div class="sub mono">${fmtDate(l.date)}${detail}${notes}</div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="row-value mono">${ex.metric==="time" ? fmtSecs(l.time) : l.weight+" kg"}</span>
+            <button class="icon-btn" onclick="deleteLog('${l.id}')">${icon('trash',15,'#8B9794')}</button>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>`}
+  </div>`;
+}
+
+function submitNewLog(e){
+  e.preventDefault();
+  const exerciseId = document.getElementById("log-exercise").value;
+  const ex = exById(exerciseId);
+  const date = document.getElementById("log-date").value || todayISO();
+  const notes = document.getElementById("log-notes").value.trim();
+  const entry = {exerciseId, date, notes};
+  if(ex.metric==="weight"){
+    const w = document.getElementById("log-weight").value;
+    if(w==="") return false;
+    entry.weight = parseFloat(w);
+    const sets = document.getElementById("log-sets").value;
+    const reps = document.getElementById("log-reps").value;
+    entry.sets = sets ? parseInt(sets,10) : null;
+    entry.reps = reps ? parseInt(reps,10) : null;
+  } else {
+    const m = parseInt(document.getElementById("log-min").value||"0",10);
+    const s = parseInt(document.getElementById("log-sec").value||"0",10);
+    if(!m && !s) return false;
+    entry.time = m*60+s;
+  }
+  addLog(entry);
+  return false;
+}
+
+/* ---------------- RENDER: FORTSCHRITT ---------------- */
+function renderFortschritt(){
+  const withData = state.exercises.filter(e => state.logs.some(l=>l.exerciseId===e.id));
+  if(withData.length===0){
+    return `<div class="panel"><div class="empty">Noch keine Fortschrittsdaten. Logge Einträge im Tab „Verlauf &amp; Eintrag“, um hier Trends zu sehen.</div></div>`;
+  }
+  if(!uiFlags.fortschrittId || !withData.find(e=>e.id===uiFlags.fortschrittId)){
+    uiFlags.fortschrittId = withData[0].id;
+  }
+  const ex = exById(uiFlags.fortschrittId);
+  const entries = state.logs.filter(l=>l.exerciseId===ex.id).sort((a,b)=>a.date.localeCompare(b.date));
+  const metric = ex.metric;
+  const values = entries.map(l => metric==="time" ? l.time : l.weight);
+  const first = values[0], last = values[values.length-1];
+  const best = metric==="time" ? Math.min(...values) : Math.max(...values);
+  const change = first ? (((last-first)/first)*100).toFixed(1) : "0";
+  const improved = metric==="time" ? last<=first : last>=first;
+
+  const points = entries.map(l => ({label: fmtDate(l.date), value: metric==="time" ? l.time : l.weight}));
+
+  return `
+  <div class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <h2 class="display" style="margin:0;">FORTSCHRITT</h2>
+      <select class="sel-wide" onchange="uiFlags.fortschrittId=this.value; render();">
+        ${withData.map(e=>`<option value="${e.id}" ${e.id===ex.id?'selected':''}>${esc(e.name)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="grid-stats">
+      <div class="stat"><div class="lbl">Erster Wert</div><div class="val display" style="font-size:20px">${metric==="time"?fmtSecs(first):first+" kg"}</div></div>
+      <div class="stat"><div class="lbl">Aktuell</div><div class="val display" style="font-size:20px">${metric==="time"?fmtSecs(last):last+" kg"}</div></div>
+      <div class="stat"><div class="lbl">${metric==="time"?"Bestzeit":"Bestwert"}</div><div class="val display" style="font-size:20px">${metric==="time"?fmtSecs(best):best+" kg"}</div></div>
+      <div class="stat"><div class="lbl">Veränderung</div><div class="val display" style="font-size:20px; color:${improved?'#2F9E68':'#E8542A'}">${improved?'▲':'▼'} ${Math.abs(change)}%</div></div>
+    </div>
+    ${lineChartSVG(points)}
+  </div>`;
+}
+
+/* ---------------- MAIN RENDER ---------------- */
+function render(){
+  renderTabs();
+  let html = "";
+  if(tab==="dashboard") html = renderDashboard();
+  else if(tab==="uebungen") html = renderUebungen();
+  else if(tab==="verlauf") html = renderVerlauf();
+  else if(tab==="fortschritt") html = renderFortschritt();
+  document.getElementById("main").innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>
